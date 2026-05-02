@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Library+</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-book-open"></i>
+            <span>Digital Library</span>
+        </div>
+
+        <div class="header-actions">
+            <button onclick="toggleDarkMode()" class="icon-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button onclick="openReadingList()" class="icon-btn">
+                <i class="fa-solid fa-bookmark"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>FIND YOUR FAVORITE BOOK</h1>
+        <p>Escape into a world of books</p>
+
+        <div class="controls">
+
+            <!-- SEARCH BOX UPDATED -->
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input id="search" placeholder="Search books..." oninput="debouncedSearch()" />
+
+                <!-- CLEAR BUTTON -->
+                <button class="clear-btn" onclick="clearSearch()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <button class="primary-btn" onclick="searchBooks()">Search</button>
+            </div>
+
+            <div id="suggestions" class="suggestions"></div>
+
+            <div class="chips">
+                <button onclick="quickSearch('fantasy')">Fantasy</button>
+                <button onclick="quickSearch('romance')">Romance</button>
+                <button onclick="quickSearch('science')">Science</button>
+                <button onclick="quickSearch('history')">History</button>
+            </div>
+
+            <div class="action-buttons">
+                <button onclick="showFavorites()">Favorites</button>
+                <button onclick="showRecent()">Recent</button>
+                <button onclick="resetAll()" class="ghost">Reset</button>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="status" class="status"></div>
+
+    <section class="books-section">
+        <div class="section-header">
+            <h3>Books</h3>
+        </div>
+
+        <main id="book-container"></main>
+    </section>
+
+    <!-- MODAL -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+
+            <!-- X BUTTON -->
+            <button onclick="closeModal()" class="close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- READING LIST -->
+    <div id="readingListPanel" class="drawer hidden">
+        <div class="drawer-header">
+            <h3>Your Reading List</h3>
+            <button onclick="closeReadingList()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="readingListContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
